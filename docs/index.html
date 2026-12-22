@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Hugh</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6a13'/%3E%3Cpath d='M14 30l3-18 12 10h6l12-10 3 18c3 6 4 12 2 18H12c-2-6-1-12 2-18z' fill='%231f2226'/%3E%3Cellipse cx='24' cy='36' rx='5' ry='4' fill='%23d7e13d'/%3E%3Cellipse cx='40' cy='36' rx='5' ry='4' fill='%23d7e13d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="bento" id="bento">
+
+  <article class="tile name" id="t-name">
+    <header class="row">
+      <span class="mono dim">@ardorG-ai</span>
+      <button class="icon-btn" id="replay" type="button" aria-label="再写一遍签名" title="再写一遍">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v3.6h-3.6"/></svg>
+      </button>
+    </header>
+    <h1 class="sig" aria-label="Hugh"><svg id="sig" viewBox="0 0 960 582" aria-hidden="true"></svg></h1>
+    <p class="lede"><span>万物无过去</span><span>万物无未来</span></p>
+  </article>
+
+  <button class="tile cat gou" id="t-gou" type="button" data-cat="gou" aria-label="摸摸 GOUGOU">
+    <span class="tag mono">GOUGOU</span>
+    <span class="pets mono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><i>0</i></span>
+    <svg class="portrait" viewBox="0 0 204 280" preserveAspectRatio="xMinYMax slice" aria-hidden="true"></svg>
+    <span class="say" aria-live="polite"></span>
+  </button>
+
+  <button class="tile cat duo" id="t-duo" type="button" data-cat="duo" aria-label="摸摸 DUODUO">
+    <span class="tag mono">DUODUO</span>
+    <span class="pets mono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><i>0</i></span>
+    <svg class="portrait" viewBox="0 0 204 280" preserveAspectRatio="xMinYMax slice" aria-hidden="true"></svg>
+    <span class="say" aria-live="polite"></span>
+  </button>
+
+  <article class="tile act" id="t-act">
+    <header class="row">
+      <span class="mono dim caps">Contributions<span class="wide"> · last 12 months</span></span>
+      <span class="mono dim caps peak"><i class="dot"></i><span id="peak"></span></span>
+    </header>
+    <div class="num"><span id="count">0</span><span class="sub mono dim" id="active"></span></div>
+    <div class="heat-wrap">
+      <svg id="heat" role="img" aria-label="最近一年每天的 GitHub 活跃度"></svg>
+      <div class="tip mono" id="tip" aria-hidden="true"></div>
+    </div>
+  </article>
+
+  <div class="stack">
+    <button class="tile mini mode" id="t-mode" type="button" aria-label="切换浅色和深色">
+      <span class="mono dim caps" id="mode-name">Light</span>
+      <span class="switch" aria-hidden="true"><span class="knob">
+        <svg viewBox="0 0 24 24">
+          <mask id="bite"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="12" cy="12" r="6.2" fill="#000"/></mask>
+          <circle class="orb" cx="12" cy="12" r="4.6" mask="url(#bite)"/>
+          <g class="rays"><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.35 5.35l1.85 1.85M16.8 16.8l1.85 1.85M5.35 18.65l1.85-1.85M16.8 7.2l1.85-1.85"/></g>
+        </svg>
+      </span></span>
+    </button>
+
+    <div class="tile mini pal" id="t-pal" role="radiogroup" aria-label="配色">
+      <span class="mono dim caps" id="pal-name">Accent</span>
+      <span class="swatches">
+        <i class="ring" aria-hidden="true"></i>
+        <button type="button" role="radio" data-p="accent" aria-label="强调色" style="--a:#ff6a13;--b:#1f2226"></button>
+        <button type="button" role="radio" data-p="mono" aria-label="黑白" style="--a:#f2f2f2;--b:#0a0a0a"></button>
+        <button type="button" role="radio" data-p="thermal" aria-label="热成像" style="--a:#ffb000;--b:#4b12a8"></button>
+      </span>
+    </div>
+
+    <a class="tile mini link" id="t-link" href="https://github.com/ardorG-ai" target="_blank" rel="noopener">
+      <span class="link-text"><b>GitHub</b><span class="mono dim">@ardorG-ai</span></span>
+      <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span>
+    </a>
+  </div>
+
+  <article class="tile fig week" id="t-week">
+    <span class="mono dim caps">Busiest day</span>
+    <div class="fig-num"><b id="week-top"></b><span class="mono dim" id="week-sub"></span></div>
+    <div class="chart" id="week"></div>
+  </article>
+
+  <article class="tile fig trend" id="t-trend">
+    <header class="row"><span class="mono dim caps">Last 30 days</span><span class="mono dim caps" id="trend-prev"></span></header>
+    <div class="fig-num"><b id="trend-total"></b><span class="mono dim">contributions</span></div>
+    <div class="chart" id="trend"></div>
+  </article>
+
+  <article class="tile fig streak" id="t-streak">
+    <span class="mono dim caps">Longest streak</span>
+    <div class="fig-num"><b id="streak-len"></b><span class="mono dim" id="streak-range"></span></div>
+    <div class="chart" id="streak"></div>
+  </article>
+
+</main>
+<script src="lib/anime.umd.min.js"></script>
+<script src="art.js"></script>
+<script src="activity.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
