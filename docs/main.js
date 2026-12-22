@@ -8,6 +8,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const pick = a => a[Math.floor(Math.random() * a.length)];
+  const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
   const store = {
     get(k) { try { return localStorage.getItem('hugh-' + k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem('hugh-' + k, v); } catch (e) { /* 存不了就算了 */ } }
@@ -164,7 +165,7 @@
   heatEl.setAttribute('viewBox', `0 0 ${W} ${HH + 18}`);
   heatEl.innerHTML = ring + dots + labels;
   $('#peak').textContent = `Peak ${H.max} · ${fmt(H.peak)}`;
-  $('#active').textContent = `${H.active} active days`;
+  $('#active').textContent = count(H.active, 'active day');
 
   let hot = null;
   const cool = () => { if (hot) hot.classList.remove('on'); hot = null; tip.classList.remove('on'); };
@@ -229,7 +230,7 @@
   // 一周里哪天最活跃：只有最高的那天用强调色，其余退成灰
   const weekEl = $('#week'), weekTip = tipFor(weekEl);
   $('#week-top').textContent = RY.top.name;
-  $('#week-sub').textContent = `${RY.top.n} contributions`;
+  $('#week-sub').textContent = count(RY.top.n, 'contribution');
   table(weekEl, 'Contributions by weekday, last 12 months', ['Day', 'Contributions', 'Active days'], RY.week.map(d => [d.name, d.n, d.active]));
   let weekGeo = null;
   function drawWeek() {
@@ -257,6 +258,7 @@
   // 最近 30 天：一条线，最高点用强调色标出来，悬停时竖线对准最近的一天
   const trendEl = $('#trend'), trendTip = tipFor(trendEl);
   $('#trend-total').textContent = RY.recentTotal;
+  $('#trend-unit').textContent = RY.recentTotal === 1 ? 'contribution' : 'contributions';
   $('#trend-prev').textContent = `Previous 30 · ${RY.beforeTotal}`;
   table(trendEl, 'Contributions per day, last 30 days', ['Date', 'Contributions'], RY.recent.map(c => [fmt(c.date), c.n]));
   let trendGeo = null;

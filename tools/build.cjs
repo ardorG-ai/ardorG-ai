@@ -22,6 +22,7 @@ const D = { x: 0, y: 280, w: 623, h: 200 }, E = { x: 633, y: 280, w: 213, h: 200
 const F = { x: 0, y: 490, w: 213, h: 184 }, G = { x: 223, y: 490, w: 400, h: 184 }, K = { x: 633, y: 490, w: 213, h: 184 };
 const rect = (t, extra = '') => `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="${R}" ${extra}/>`;
 const pct = (t, total) => (t / total * 100).toFixed(2) + '%';
+const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 function signature() {
   // 一遍 14 秒：写完停住，快结束时淡出，再从头写
@@ -72,7 +73,7 @@ function activity(th) {
     svg: `<text class="cap" x="${D.x + 26}" y="${D.y + 30}">CONTRIBUTIONS · LAST 12 MONTHS</text>
 <circle cx="${(right - peak.length * cw - 8).toFixed(1)}" cy="${D.y + 26.4}" r="3.4" fill="${ORANGE}"/><text class="cap" x="${right}" y="${D.y + 30}" text-anchor="end">${peak}</text>
 <g clip-path="url(#knum)" class="num" text-anchor="middle">${odo}</g>
-<text class="sub" x="${numEnd + 10}" y="${base}">${H.active} active days</text>
+<text class="sub" x="${numEnd + 10}" y="${base}">${count(H.active, 'active day')}</text>
 ${ring}${cols}<g class="mon">${labels}</g>`
   };
 }
@@ -80,7 +81,7 @@ ${ring}${cols}<g class="mon">${labels}</g>`
 // 第三排：一周里哪天最活跃、最近 30 天、最长连续天数
 function week(th) {
   const x0 = F.x + 22, w = F.w - 44, base = F.y + 148, top = F.y + 104, slot = w / 7, bw = 12, max = RY.top.n || 1;
-  let s = `<text class="cap" x="${x0}" y="${F.y + 30}">BUSIEST DAY</text><text class="fig" x="${x0}" y="${F.y + 66}" fill="${th.ink}">${RY.top.name}</text><text class="sub" x="${x0}" y="${F.y + 84}">${RY.top.n} contributions</text>
+  let s = `<text class="cap" x="${x0}" y="${F.y + 30}">BUSIEST DAY</text><text class="fig" x="${x0}" y="${F.y + 66}" fill="${th.ink}">${RY.top.name}</text><text class="sub" x="${x0}" y="${F.y + 84}">${count(RY.top.n, 'contribution')}</text>
 <line x1="${x0}" x2="${x0 + w}" y1="${base + .5}" y2="${base + .5}" stroke="${th.h[0]}"/>`;
   RY.week.forEach((d, i) => {
     const bh = d.n ? Math.max(3, (base - top) * d.n / max) : 0, x = x0 + slot * i + (slot - bw) / 2, y = base - bh, r = Math.min(4, bh / 2), on = d === RY.top;
@@ -97,7 +98,7 @@ function trend(th) {
   const d = curve(pts), a = pts[0], z = pts[n - 1], p = pts[pk];
   const dot = (q, fill) => `<circle class="pop" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4.5" fill="${fill}" stroke="${th.tile}" stroke-width="2"/>`;
   return `<text class="cap" x="${G.x + 22}" y="${G.y + 30}">LAST 30 DAYS</text><text class="cap" x="${G.x + G.w - 22}" y="${G.y + 30}" text-anchor="end">PREVIOUS 30 · ${RY.beforeTotal}</text>
-<text x="${G.x + 22}" y="${G.y + 66}"><tspan class="fig" fill="${th.ink}">${RY.recentTotal}</tspan><tspan class="sub" dx="9">contributions</tspan></text>
+<text x="${G.x + 22}" y="${G.y + 66}"><tspan class="fig" fill="${th.ink}">${RY.recentTotal}</tspan><tspan class="sub" dx="9">${RY.recentTotal === 1 ? 'contribution' : 'contributions'}</tspan></text>
 <line x1="${G.x + 22}" x2="${G.x + G.w - 22}" y1="${base + .5}" y2="${base + .5}" stroke="${th.h[0]}"/>
 <path class="area" d="${d}L${z[0].toFixed(1)} ${base}L${a[0].toFixed(1)} ${base}Z" fill="${th.ink}" fill-opacity=".08"/><path class="ln" pathLength="1" d="${d}" fill="none" stroke="${th.ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle class="ring2" cx="${z[0].toFixed(1)}" cy="${z[1].toFixed(1)}" r="4.5" fill="none" stroke="${th.ink}" stroke-width="1.2"/>
@@ -140,7 +141,7 @@ function build(name) {
   const body = tiles.map(([t, fill, inner], i) =>
     `<g class="tile" style="animation-delay:${(i * .07).toFixed(2)}s">${rect(t, `fill="${fill}"`)}${inner}${rect({ x: t.x + .5, y: t.y + .5, w: t.w - 1, h: t.h - 1 }, `fill="none" stroke="${th.line}"`)}</g>`).join('\n');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${HT}" width="${W}" height="${HT}" role="img" aria-label="Hugh, @ardorG-ai. 万物无过去，万物无未来。Two cats, GOUGOU and DUODUO. ${H.total} contributions in the last 12 months.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${HT}" width="${W}" height="${HT}" role="img" aria-label="Hugh, @ardorG-ai. 万物无过去，万物无未来。Two cats, GOUGOU and DUODUO. ${count(H.total, 'contribution')} in the last 12 months.">
 <title>Hugh · @ardorG-ai</title>
 <defs>
 <clipPath id="kgou">${rect(B)}</clipPath><clipPath id="kduo">${rect(C)}</clipPath>
