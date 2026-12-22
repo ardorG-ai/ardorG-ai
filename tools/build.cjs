@@ -25,16 +25,15 @@ const pct = (t, total) => (t / total * 100).toFixed(2) + '%';
 const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 function signature() {
-  // 一遍 14 秒：写完停住，快结束时淡出，再从头写
-  const T = 14, pad = HAND.sw * 1.3, times = [[.45, .75], [.83, 1.13], [1.21, 1.45], [1.62, 4.0]];
+  // 打开页面时按书写顺序写一遍，写完就停住，不再重来
+  const pad = HAND.sw * 1.3, times = [[.45, .75], [.83, 1.13], [1.21, 1.45], [1.62, 4.0]];
   let css = '', paths = '';
   HAND.strokes.forEach((s, i) => {
     const off = (s.len + pad).toFixed(1), [a, b] = times[i];
-    css += `@keyframes w${i}{0%,${pct(a, T)}{stroke-dashoffset:${off};animation-timing-function:cubic-bezier(.45,.03,.3,1)}${pct(b, T)},92%{stroke-dashoffset:0}92.01%,100%{stroke-dashoffset:${off}}}.w${i}{stroke-dasharray:${s.len} ${(s.len + pad * 2).toFixed(1)};animation:w${i} ${T}s linear infinite}`;
+    css += `@keyframes w${i}{from{stroke-dashoffset:${off}}to{stroke-dashoffset:0}}.w${i}{stroke-dasharray:${s.len} ${(s.len + pad * 2).toFixed(1)};animation:w${i} ${(b - a).toFixed(2)}s cubic-bezier(.45,.03,.3,1) ${a}s both}`;
     paths += `<path class="w${i}" d="${s.d}"/>`;
   });
-  css += `@keyframes wf{0%,88%{opacity:1}91%,93%{opacity:0}93.5%,100%{opacity:1}}.sig{animation:wf ${T}s linear infinite}`;
-  return { css, svg: `<g class="sig" transform="translate(${A.x + 20} ${A.y + 50}) scale(.3)" fill="none" stroke-width="${HAND.sw}" stroke-linecap="round" stroke-linejoin="round">${paths}</g>` };
+  return { css, svg: `<g transform="translate(${A.x + 20} ${A.y + 50}) scale(.3)" fill="none" stroke-width="${HAND.sw}" stroke-linecap="round" stroke-linejoin="round">${paths}</g>` };
 }
 
 function portrait(kind, t) {
